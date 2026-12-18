@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Welcome Back!</h2>
+
+        <!-- Display flash messages -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <!-- CSRF Protection -->
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <!-- Email -->
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Email"
+                   required>
+
+            <!-- Password -->
+            <input type="password"
+                   name="password"
+                   id="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <!-- Show / Hide Password -->
+            <button type="button" onclick="togglePassword()">
+                Show / Hide Password
+            </button>
+
+            <!-- Login -->
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </p>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function togglePassword() {
+
+            let password = document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        }
+    <p>
+    Forgot your password?
+    <a href="{{ url_for('reset_password') }}">
+        Reset Password
+    </a>
+</p>
+    </script>
+
+</body>
+</html>
